@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TextInput } from './TextInput';
 
 /**
  * Componente: Counter
@@ -6,27 +7,36 @@ import { useState } from 'react';
  * - Declaración de estado local con useState.
  * - Manejadores de eventos onClick.
  * - Actualización funcional del estado (prev => prev + step).
- * - Prop opcional min = 0 al componente counter).
+ * - Prop opcional min = 0 y max = 50 al componente counter).
  */
-export function Counter({ initialCount = 0, step = 1 }) {
+export function Counter({ initialCount = 0, step = 1, min=0, max = 50}) {
     const [count, setCount] = useState(initialCount);
 
     const handleIncrement = () => {
-        setCount((prev) => prev + step);
+        debugger
+        if(count<max)  // ACÁ SE DETERMINA QUE EL CONTADOR NO PUEDE SUBIR DEL MÁXIMO
+            setCount((prev) => prev + step);
+        else alert("No se puede subir por encima del máximo")
     };
 
     const handleDecrement = () => {
-        setCount((prev) => prev - step);
-        min = 0;
+        if(count>min)  // ACÁ SE DETERMINA QUE EL CONTADOR NO PUEDE BAJAR DEL MÍNIMO
+            setCount((prev) => prev - step);
+        else alert("No se puede bajar por debajo del mínimo")
     };
+
+    const handleMultiplier = () => {
+        if(count<max)  // ACÁ SE DETERMINA QUE EL CONTADOR NO PUEDE SUBIR DEL MÁXIMO
+            setCount((prev) => prev * step);
+        else alert("No se puede subir por encima del máximo")
+    }
+
+    const handleDivider = () => {
+        setCount((prev) => prev / step);
+    }
 
     const handleReset = () => {
         setCount(initialCount);
-    };
-
-    // NEW - CHALLENGE #1
-    const const [count, setCount] = useState(0){
-        setCount((prev) => prev + 1);
     };
 
     return (
@@ -43,6 +53,13 @@ export function Counter({ initialCount = 0, step = 1 }) {
                 <button onClick={handleIncrement} style={styles.button}>
                     +{step}
                 </button>
+                <button onClick={handleMultiplier} style={styles.button}>
+                    x{step}
+                </button>
+                <button onClick={handleDivider} style={styles.button}>
+                    /{step}
+                </button>
+                <TextInput />
             </div>
         </div>
     );
