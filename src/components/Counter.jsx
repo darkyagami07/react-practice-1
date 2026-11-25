@@ -6,6 +6,7 @@ import { useState } from 'react';
  * - Declaración de estado local con useState.
  * - Manejadores de eventos onClick.
  * - Actualización funcional del estado (prev => prev + step).
+ * - Prop opcional min = 0 al componente counter).
  */
 export function Counter({ initialCount = 0, step = 1 }) {
     const [count, setCount] = useState(initialCount);
@@ -16,10 +17,16 @@ export function Counter({ initialCount = 0, step = 1 }) {
 
     const handleDecrement = () => {
         setCount((prev) => prev - step);
+        min = 0;
     };
 
     const handleReset = () => {
         setCount(initialCount);
+    };
+
+    // NEW - CHALLENGE #1
+    const const [count, setCount] = useState(0){
+        setCount((prev) => prev + 1);
     };
 
     return (
