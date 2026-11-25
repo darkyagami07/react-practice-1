@@ -1,4 +1,5 @@
 import { Counter } from './components/Counter';
+import { TextInput } from './components/TextInput';
 import './App.css';
 
 function App() {
@@ -11,9 +12,11 @@ function App() {
 
       {/* Renderizamos dos instancias independientes para verificar el aislamiento del estado */}
       <Counter initialCount={0} step={1} />
-      <Counter initialCount={2} step={2} />
-      <Counter initialCount={5} step={10} />
       <Counter initialCount={1000} step={7} />
+      {/* <Counter initialCount={5} step={10} />
+      <Counter initialCount={1000} step={7} /> */}
+      <TextInput />
+      
     </main>
   );
 }
