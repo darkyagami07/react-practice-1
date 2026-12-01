@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { Card } from './components/Card';
 import { Modal } from './components/Modal';
+import { CollapsibleCard } from './components/CollapsibleCard';
 import './App.css';
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const user = { name: 'Margaret Hamilton', role: 'Directora de Software Apollo 11' };
+  const [isCollapsibleCardOpen, setIsCollapsibleCardOpen] = useState(true);
+
 
   return (
     <main style={{ padding: '24px', textAlign: 'center' }}>
@@ -45,10 +48,18 @@ function App() {
         </p>
       </Card>
 
+      {/* Caso 4: CollapsibleCard Compuesto con children */}
+      <CollapsibleCard
+        title="Card Colapsable"
+        defaultOpen={true}
+      >
+        <p>Este es el contenido colapsable.</p>
+      </CollapsibleCard>
+
       {/* Caso 3: Modal Compuesto con children */}
       <div style={{ marginTop: '24px' }}>
         <button
-          style={{ ...actionBtnStyle, backgroundColor: '#10b981', padding: '10px 18px' }}
+          style={{ ...actionBtnStyle, backgroundColor: '#5e0909', padding: '10px 18px' }}
           onClick={() => setIsModalOpen(true)}
         >
           Abrir Modal Compuesto
@@ -60,6 +71,7 @@ function App() {
         onClose={() => setIsModalOpen(false)}
         title="Confirmación de Acción"
       >
+
         <p>
           Este modal puede albergar <strong>cualquier contenido</strong> que le pases entre sus
           etiquetas.
@@ -70,7 +82,7 @@ function App() {
 
         <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', marginTop: '16px' }}>
           <button
-            style={{ ...actionBtnStyle, backgroundColor: '#6b7280' }}
+            style={{ ...actionBtnStyle, backgroundColor: '#ffffff' }}
             onClick={() => setIsModalOpen(false)}
           >
             Cancelar
@@ -91,7 +103,7 @@ function App() {
 }
 
 const actionBtnStyle = {
-  backgroundColor: '#3b82f6',
+  backgroundColor: '#a80c0c',
   color: '#fff',
   border: 'none',
   padding: '6px 12px',
