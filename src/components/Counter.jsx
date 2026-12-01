@@ -13,7 +13,6 @@ export function Counter({ initialCount = 0, step = 1, min=0, max = 50}) {
     const [count, setCount] = useState(initialCount);
 
     const handleIncrement = () => {
-        debugger
         if(count<max)  // ACÁ SE DETERMINA QUE EL CONTADOR NO PUEDE SUBIR DEL MÁXIMO
             setCount((prev) => prev + step);
         else alert("No se puede subir por encima del máximo")
