@@ -5,10 +5,10 @@ import './App.css';
 function App() {
   // Consumiendo el hook useCounter con límites configurados
   const { count, increment, decrement, reset, isAtMin, isAtMax } = useCounter({
-    initial: 5,
-    step: 1,
+    initial: 1000,
+    step: 7,
     min: 0,
-    max: 10,
+    max: 1098,
   });
 
   // Consumiendo el hook useWindowSize que reacciona al tamaño de pantalla
@@ -23,13 +23,13 @@ function App() {
 
       {/* Demostración de useCounter */}
       <section style={cardStyle}>
-        <h3>useCounter (Min: 0, Max: 10)</h3>
+        <h3>useCounter (Min: 0, Max: 1000)</h3>
         <p style={{ fontSize: '2.5rem', fontWeight: 'bold', color: '#38bdf8', margin: '12px 0' }}>
           {count}
         </p>
         <div style={{ display: 'flex', gap: '8px', justifyContent: 'center' }}>
           <button style={buttonStyle} onClick={decrement} disabled={isAtMin}>
-            -1
+            -7
           </button>
           <button
             style={{ ...buttonStyle, backgroundColor: '#6b7280' }}
@@ -38,7 +38,7 @@ function App() {
             Reset
           </button>
           <button style={buttonStyle} onClick={increment} disabled={isAtMax}>
-            +1
+            +7
           </button>
         </div>
         {(isAtMin || isAtMax) && (

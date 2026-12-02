@@ -4,7 +4,7 @@ import { useState } from 'react';
  * Custom Hook: useCounter
  * Encapsula la lógica de un contador con límites opcionales.
  */
-export function useCounter({ initial = 0, step = 1, min = -Infinity, max = Infinity } = {}) {
+export function useCounter({ initial = 0, step = 7, min = -Infinity, max = Infinity } = {}) {
     const [count, setCount] = useState(initial);
 
     const increment = () => {
