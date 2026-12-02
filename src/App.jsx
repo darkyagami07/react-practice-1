@@ -5,6 +5,7 @@ import { CourseDetail } from './pages/CourseDetail';
 import { NotFound } from './pages/NotFound';
 import { Navbar } from './components/Navbar';
 import './App.css';
+import { Contact } from './pages/Contact';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/acerca" element={<About />} />
             <Route path="/cursos/:courseId" element={<CourseDetail />} />
+            <Route path="/contacto" element={<Contact />} />
             {/* Ruta comodín para capturar cualquier ruta no registrada (404) */}
             <Route path="*" element={<NotFound />} />
           </Routes>

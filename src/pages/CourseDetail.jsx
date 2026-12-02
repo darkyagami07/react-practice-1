@@ -13,10 +13,16 @@ export function CourseDetail() {
 
                 <div style={{ marginTop: '24px', display: 'flex', gap: '10px' }}>
                     <button style={styles.btnSecondary} onClick={() => navigate(-1)}>
-                        ← Volver atrás
+                        ← Go back
                     </button>
                     <button style={styles.btnPrimary} onClick={() => navigate('/')}>
-                        Ir al Inicio
+                        Go back to Home
+                    </button>
+                    <button style={styles.btnPrimary} onClick={() => navigate('/Not-Found')}>
+                        Go to course
+                    </button>
+                    <button style={styles.btnSecondary} onClick={() => navigate(-1)}>
+                        ← Page b4
                     </button>
                 </div>
             </div>

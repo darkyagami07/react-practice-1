@@ -22,6 +22,12 @@ export function Navbar() {
                 <NavLink to="/acerca" style={getLinkStyle}>
                     Acerca de
                 </NavLink>
+                <NavLink to="/cursos" style={getLinkStyle}>
+                    Cursos
+                </NavLink>
+                <NavLink to="/contacto" style={getLinkStyle}>
+                    Contacto
+                </NavLink>
             </div>
         </nav>
     );
